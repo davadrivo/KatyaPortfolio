@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио Шкулова Екатерина</title>
+    <!-- Загрузка Tailwind CSS для стилизации --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Загрузка шрифтов: 'Great Vibes' для декоративных заголовков, 'Inter' для основного текста --><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Настраиваем декоративный шрифт для заголовков */
+        .font-decorative {
+            font-family: 'Great Vibes', cursive;
+        }
+        /* Основной шрифт, фон страницы (#F5F3E7) и цвет текста (#31220C) */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F3E7; 
+            color: #31220C; /* Основной темный цвет текста */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Основной контейнер портфолио (красивая плашка по центру). Цвет фона F5F3E7 и тень 2XL. --><div class="max-w-2xl mx-auto bg-[#F5F3E7] shadow-2xl rounded-2xl p-6 sm:p-10 my-12 border-4 border-[#EAE7D6]">
+        
+        <!-- Заголовок сайта --><header class="text-center mb-12 pt-4">
+            <!-- Применяем новый цвет текста #31220C --><h1 class="text-6xl sm:text-7xl font-decorative text-[#31220C] tracking-wider leading-snug">
+                Портфолио <br> Шкулова Екатерина
+            </h1>
+        </header>
+
+        <!-- Контейнер для секций с работами --><div id="portfolio-sections">
+            
+            <!-- JavaScript для генерации 4 секций с разным количеством работ --><script>
+                // Ссылки для секции "Живопись" (6 работ)
+                const JIVOPIS_URLS = [
+                    'https://images2.imgbox.com/e0/65/APOijy7u_o.jpeg', 
+                    'https://images2.imgbox.com/84/1d/KzN1MBvg_o.jpeg', 
+                    'https://images2.imgbox.com/3d/e0/0og2sLk9_o.jpeg',  
+                    'https://images2.imgbox.com/9e/e2/rCRHcSrc_o.jpeg',  
+                    'https://images2.imgbox.com/33/57/uWd3NQNL_o.jpeg', 
+                    'https://images2.imgbox.com/92/a7/ky2wljfF_o.jpeg'  
+                ];
+
+                // Ссылки для секции "Графика" (6 работ)
+                const GRAFIKA_URLS = [
+                    'https://i.ibb.co.com/cS1T42jK/photo-2025-10-20-18-20-44.jpg',
+                    'https://i.ibb.co.com/v6bJkg2v/photo-2025-10-20-18-20-35.jpg',
+                    'https://i.ibb.co.com/chXkPvzG/photo-2025-10-20-18-20-32.jpg',
+                    'https://i.ibb.co.com/hbcY7df/photo-2025-10-20-18-20-48.jpg',
+                    'https://i.ibb.co.com/pBzLg6Qz/photo-2025-10-20-18-20-56.jpg',
+                    'https://i.ibb.co.com/pvHp3jL5/photo-2025-10-20-18-20-59.jpg',
+                ];
+
+                // Ссылки для секции "Одежда" (5 работ)
+                const ODEZHDA_URLS = [
+                    'https://i.ibb.co.com/60QV0FYK/photo-2025-10-20-18-29-59.jpg',
+                    'https://i.ibb.co.com/1tp4VsWH/photo-2025-10-20-18-30-01.jpg',
+                    'https://i.ibb.co.com/vxmbhR0Z/photo-2025-10-20-18-30-02.jpg',
+                    'https://i.ibb.co.com/h1mn89bW/photo-2025-10-20-18-30-03.jpg',
+                    'https://i.ibb.co.com/PvrxQrZk/photo-2025-10-20-18-30-09.jpg',
+                ];
+                
+                // Новые ссылки для секции "Скульптуры" (3 работы)
+                const SKULPTURY_URLS = [
+                    'https://i.ibb.co.com/gZGbQm8V/photo-2025-10-20-18-38-14.jpg',
+                    'https://i.ibb.co.com/nMgpjMwP/photo-2025-10-20-18-38-16.jpg',
+                    'https://i.ibb.co.com/HDystrZw/photo-2025-10-20-18-38-19.jpg',
+                ];
+
+
+                // Данные для секций (теперь 4 секции)
+                const sectionData = [
+                    { title: "Живопись", imageUrls: JIVOPIS_URLS },
+                    { title: "Графика", imageUrls: GRAFIKA_URLS },
+                    { title: "Одежда", imageUrls: ODEZHDA_URLS }, 
+                    { title: "Скульптуры", imageUrls: SKULPTURY_URLS } // Новая секция
+                ];
+
+                const sectionsContainer = document.getElementById('portfolio-sections');
+                // Очищаем контейнер перед генерацией
+                sectionsContainer.innerHTML = '';
+                
+                // Функция для создания карточки работы
+                const createWorkCard = (imageUrl) => `
+                    <!-- Карточка работы --><div class="group relative bg-[#F5F3E7] rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-[1.03] cursor-pointer border border-gray-300">
+                        <div class="aspect-[2/3] w-full p-2 rounded-xl">
+                            <img 
+                                src="${imageUrl}" 
+                                alt="Работа из портфолио" 
+                                class="w-full h-full object-cover rounded-lg shadow-md transition-opacity duration-500 group-hover:opacity-90"
+                                onerror="this.onerror=null; this.src='https://placehold.co/400x600/cccccc/000000?text=Ошибка';"
+                            >
+                        </div>
+                    </div>
+                `;
+
+                // Генерация секций
+                sectionData.forEach((section) => {
+                    // Заголовок секции - используется декоративный шрифт и цвет текста
+                    const sectionTitle = document.createElement('h2');
+                    sectionTitle.className = 'text-4xl font-decorative text-center text-[#31220C] my-10 py-3'; 
+                    sectionTitle.textContent = section.title;
+                    sectionsContainer.appendChild(sectionTitle);
+
+                    // Сетка работ (2 колонки)
+                    const grid = document.createElement('div');
+                    grid.className = 'grid grid-cols-2 gap-5 sm:gap-8 mb-12';
+                    
+                    // Определяем, какие URL использовать
+                    const urlsToUse = section.imageUrls;
+                    const numWorks = urlsToUse.length; // Используем точное количество работ
+                    
+                    // Генерация работ в секции
+                    for (let i = 0; i < numWorks; i++) {
+                        const imageUrl = urlsToUse[i];
+                        grid.innerHTML += createWorkCard(imageUrl);
+                    }
+                    
+                    sectionsContainer.appendChild(grid);
+                });
+
+            </script>
+            
+        </div>
+        
+        <!-- Футер --><footer class="text-center mt-12 pt-4 border-t border-gray-200 text-gray-500">
+            <p class="text-sm">&copy; 2025 Портфолио Екатерины Шкуловой. Все права защищены.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
